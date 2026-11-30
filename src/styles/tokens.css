@@ -1,0 +1,52 @@
+:root {
+  --font-sans: 'IBM Plex Sans Variable', 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --sidebar-width: 16.5rem;
+  --header-height: 3.25rem;
+  --radius: 0.7rem;
+  --target: 2.75rem;
+  --focus-width: 3px;
+}
+
+:root,
+[data-theme='light'] {
+  --bg: #f7f3ea;
+  --surface: #fffdf8;
+  --surface-2: #efe8d8;
+  --text: #1c1914;
+  --text-muted: #5c564c;
+  --border: #d9d0be;
+  --accent: #ffae00;
+  --accent-fg: #161410;
+  --link: #8a4b00;
+  --danger: #9b1c2c;
+  --danger-fg: #fffdf8;
+  --focus: #0b5f86;
+  --shadow: 0 0.6rem 1.6rem rgb(28 25 20 / 12%);
+  --editor-bg: #fffdf8;
+  --editor-gutter: #f3eee3;
+  --editor-active-line: rgb(138 75 0 / 8%);
+  --editor-selection: rgb(11 95 134 / 22%);
+  --status-ok: #0b5f86;
+}
+
+[data-theme='dark'] {
+  --bg: #161410;
+  --surface: #1f1c16;
+  --surface-2: #2a261e;
+  --text: #f4efe4;
+  --text-muted: #b7a994;
+  --border: #3d372c;
+  --accent: #ffae00;
+  --accent-fg: #161410;
+  --link: #ffae00;
+  --danger: #ff8a90;
+  --danger-fg: #161410;
+  --focus: #7ec8e8;
+  --shadow: 0 0.8rem 2rem rgb(0 0 0 / 40%);
+  --editor-bg: #1a1710;
+  --editor-gutter: #161410;
+  --editor-active-line: rgb(255 174 0 / 8%);
+  --editor-selection: rgb(255 174 0 / 24%);
+  --status-ok: #c8e6c0;
+}

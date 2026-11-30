@@ -1,25 +1,58 @@
 {
   "name": "txtly",
-  "version": "1.0.0",
-  "description": "",
-  "main": "server.js",
-  "scripts": {
-    "start:dev": "concurrently \"cd server && npm run server\" \"cd client && npm start\"",
-    "start": "npm run build && cd server && node server.js",
-    "server": "cd server && nodemon server.js --ignore client",
-    "build": "cd client && npm run build",
-    "install": "cd client && npm install",
-    "client": "cd client && npm start"
+  "private": true,
+  "version": "2.0.0",
+  "description": "Txtly is an offline-first text editor. Notes stay in this browser and work without a network.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Leo Wong <leoelicos@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leoelicos/txtly.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite --port 5188 --strictPort --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 5188 --strictPort --host 127.0.0.1",
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc -b --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm run test && npm run build",
+    "screenshots": "SCREENSHOTS=1 playwright test e2e/screenshots.spec.ts"
+  },
   "dependencies": {
-    "express": "^4.18.1",
-    "if-env": "^1.0.4"
+    "@codemirror/autocomplete": "^6.18.7",
+    "@codemirror/commands": "^6.9.0",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-html": "^6.4.11",
+    "@codemirror/lang-javascript": "^6.2.4",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/lang-markdown": "^6.3.4",
+    "@codemirror/language": "^6.11.3",
+    "@codemirror/search": "^6.5.11",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.38.6",
+    "@fontsource-variable/ibm-plex-sans": "^5.2.8",
+    "@fontsource/ibm-plex-mono": "^5.2.7",
+    "idb": "^8.0.3",
+    "@lezer/highlight": "^1.2.5"
   },
   "devDependencies": {
-    "concurrently": "^7.2.2",
-    "nodemon": "^2.0.18"
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^24.19.2",
+    "axe-core": "^4.14.1",
+    "fake-indexeddb": "^6.2.5",
+    "jsdom": "^31.0.1",
+    "oxlint": "^1.95.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2",
+    "vite-plugin-pwa": "^1.1.0",
+    "vitest": "^5.1.1"
   }
 }
